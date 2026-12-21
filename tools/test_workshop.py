@@ -71,7 +71,11 @@ class Workshop(unittest.TestCase):
         before = [(self.root / p).read_bytes() for p in (w.DESC, w.INDEX, w.HISTORY, w.META)]
         item, asset, sha = self.manual_build()
         self.assertEqual(w.inspect_asset(asset)[2], self.sha)
-        self.assertEqual(item["id"], "exorcist-calico-v1.0.0")
+        self.assertEqual(item["id"], "v1.0.0")
+        self.assertTrue(item["artifacts"][0]["download"]["url"].endswith(
+            "/download/v1.0.0/exorcist-calico.zip"))
+        self.assertEqual((asset.parent / "SHA256SUMS.txt").read_text().splitlines(),
+                         [f"{sha}  exorcist-calico.zip", f"{self.sha}  exorcist-calico.vpk"])
         notes = (asset.parent / "release.md").read_text(encoding="utf-8")
         self.assertIn(sha, notes)
         self.assertIn("#manual-installation", notes)
@@ -94,6 +98,12 @@ class Workshop(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "notes mismatch"):
             manual.inspect("1.0.0")
 
+    def test_checksum_file_tampering(self):
+        _, asset, sha = self.manual_build()
+        (asset.parent / "SHA256SUMS.txt").write_bytes(b"edited")
+        with self.assertRaisesRegex(ValueError, "Checksum file mismatch"):
+            manual.inspect("1.0.0", sha)
+
     def test_manual_publication_and_updates_mocked(self):
         item, asset, sha = self.manual_build()
         commit = "a" * 40
@@ -109,6 +119,9 @@ class Workshop(unittest.TestCase):
             git.side_effect = [refs, "main", commit, ""]
             manual.publish("1.0.0", sha)
             self.assertEqual(run.call_args.args[0][:5], ["gh", "release", "create", item["id"], str(asset)])
+            self.assertIn(str(asset.parent / "SHA256SUMS.txt"), run.call_args.args[0])
+            self.assertIn("--latest", run.call_args.args[0])
+            self.assertIn("Exorcist — Calico Skin v1.0.0", run.call_args.args[0])
             get.side_effect = ValueError("unavailable")
             with self.assertRaisesRegex(ValueError, "unavailable"):
                 manual.verify("1.0.0", sha)

@@ -37,6 +37,12 @@ def notes_for(item):
     ).encode()
 
 
+def checksums(item, inner):
+    asset = item["artifacts"][0]
+    return (f"{asset['hashes']['sha256']}  {asset['filename']}\n"
+            f"{inner}  {w.INNER}\n").encode("ascii")
+
+
 def check_version(item):
     old = previous()
     if old:
@@ -61,6 +67,7 @@ def prepare(version, vpk, expected, notes):
         check_version(item)
         w.save(stage / "release.json", item)
         (stage / "release.md").write_bytes(notes_for(item))
+        (stage / "SHA256SUMS.txt").write_bytes(checksums(item, inner))
         stage.rename(dest)
     print("Release folder", dest)
     print("ZIP", size, sha, "VPK", inner)
@@ -75,6 +82,7 @@ def inspect(version, approved=None):
     size, sha, inner = w.inspect_asset(path)
     w.require(item == w.release(version, "zip", size, sha, item["changelog"]), "Release mismatch")
     w.require((stage / "release.md").read_bytes() == notes_for(item), "Release notes mismatch")
+    w.require((stage / "SHA256SUMS.txt").read_bytes() == checksums(item, inner), "Checksum file mismatch")
     if approved is not None:
         w.require(approved == sha and inner not in w.FIXTURES, "Approval mismatch or demonstration fixture")
     return item, path
@@ -89,17 +97,19 @@ def publish(version, approved):
                                       text=True).strip()
     w.require(account == w.REPO.split("/")[0], "Unexpected GitHub CLI account")
     remote = f"{w.GITHUB}/{w.REPO}.git"
-    refs = w.git("ls-remote", "--refs", remote, "refs/heads/main", f"refs/tags/{w.MOD}-v*")
+    refs = w.git("ls-remote", "--refs", remote, "refs/heads/main", "refs/tags/v*", f"refs/tags/{w.MOD}-v*")
     refs = {ref: commit for commit, ref in (line.split() for line in refs.splitlines())}
     target = refs["refs/heads/main"]
     w.require(w.git("branch", "--show-current") == "main" and w.git("rev-parse", "HEAD") == target
               and not w.git("status", "--porcelain"), "Public main must match the clean reviewed checkout")
     for ref in refs:
         if ref.startswith("refs/tags/"):
-            w.require(w.key(ref.split("-v")[-1]) < w.key(version), "Check existing release tags")
+            previous_tag = ref.removeprefix("refs/tags/").removeprefix(f"{w.MOD}-")
+            w.require(w.key(previous_tag.removeprefix("v")) < w.key(version), "Check existing release tags")
     subprocess.run(["gh", "release", "create", item["id"], str(asset),
+                    str(asset.parent / "SHA256SUMS.txt"), "--latest",
                     "--repo", "github.com/" + w.REPO, "--target", target,
-                    "--title", f"{w.TITLE} {version}", "--notes-file", str(asset.parent / "release.md")],
+                    "--title", f"{w.TITLE} Skin v{version}", "--notes-file", str(asset.parent / "release.md")],
                    cwd=w.ROOT, check=True)
 
 

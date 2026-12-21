@@ -4,6 +4,8 @@
 
 **ReinForce Workshop** · ReinForce · Deadlock · 1.0.0 · Free / Бесплатно
 
+**[Download / Скачать ZIP · 1.0.0](https://github.com/Rein4orce/ReinForce-Workshop/releases/download/v1.0.0/exorcist-calico.zip)** · [SHA256SUMS.txt](https://github.com/Rein4orce/ReinForce-Workshop/releases/download/v1.0.0/SHA256SUMS.txt) · [Release notes / О релизе](https://github.com/Rein4orce/ReinForce-Workshop/releases/tag/v1.0.0)
+
 [English](#english) · [Русский](#русский) · [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases)
 
 ## English
@@ -71,7 +73,7 @@ Choose one method. Close Deadlock before installing, updating or removing the sk
 DMM 2.3.0 can import the ZIP or VPK directly from your computer. You can then turn the skin on or off without renaming files.
 
 1. Install [Deadlock Mod Manager (DMM)](https://deadlockmods.app/) and open it. These steps use DMM **2.3.0**.
-2. Open [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) and download **exorcist-calico.zip** under **Assets**. If it is missing, the skin is not available yet. Skip the **Source code** archives.
+2. Open [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) and download **exorcist-calico.zip** under **Assets**. Skip the **Source code** archives.
 3. In DMM, open **Mods Library → Add mods → Add Local Mod**.
 4. Click **Drop files/folders here, or click to select** and choose the ZIP, or drag it onto that area. If you already extracted the ZIP, you can select `exorcist-calico.vpk` instead. Import only one of the two files. DMM handles the game filename.
 5. In **Finalize details**, enter **Exorcist — Calico** in **Name** and click **Add**. This adds the skin to your library with its switch off.
@@ -141,7 +143,7 @@ Unofficial community project. Deadlock and Calico belong to Valve. This project 
 DMM 2.3.0 позволяет импортировать ZIP или VPK с компьютера. Скин можно включать и отключать без переименования файлов.
 
 1. Установите [Deadlock Mod Manager (DMM)](https://deadlockmods.app/) и откройте его. Инструкция рассчитана на DMM **2.3.0**. Часть кнопок в русской версии подписана по-английски.
-2. Откройте [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) и скачайте **exorcist-calico.zip** из раздела **Assets**. Если файла нет, скин ещё не опубликован. Архивы **Source code** для установки не подходят.
+2. Откройте [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) и скачайте **exorcist-calico.zip** из раздела **Assets**. Архивы **Source code** для установки не подходят.
 3. В DMM откройте **Библиотека модов → Add mods → Добавить локальный мод**. В английском интерфейсе этот путь выглядит так — **Mods Library → Add mods → Add Local Mod**.
 4. Нажмите **Drop files/folders here, or click to select** и выберите ZIP или перетащите архив в эту область. Если ZIP уже распакован, можно выбрать `exorcist-calico.vpk`. Импортируйте только один из двух файлов. DMM сам назначит игровое имя файла.
 5. В окне **Finalize details** введите **Exorcist — Calico** в поле **Name** и нажмите **Add**. Скин появится в библиотеке выключенным.
@@ -159,7 +161,7 @@ DMM 2.3.0 позволяет импортировать ZIP или VPK с ком
 
 Этот способ подойдёт, если вы предпочитаете управлять файлами самостоятельно. Инструкция рассчитана на Windows и Steam. Закройте Deadlock и отключите копию Exorcist в DMM, если она там есть.
 
-1. **Скачайте архив.** Откройте [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) и найдите в разделе **Assets** файл `exorcist-calico.zip`. Если этого файла нет, скин ещё не опубликован. В архивах **Source code** лежат файлы репозитория.
+1. **Скачайте архив.** Откройте [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases) и найдите в разделе **Assets** файл `exorcist-calico.zip`. В архивах **Source code** лежат файлы репозитория.
 2. **Проверьте и распакуйте ZIP.** Для проверки откройте PowerShell в папке загрузки и выполните `Get-FileHash .\exorcist-calico.zip -Algorithm SHA256`. Сравните результат с SHA-256 в описании релиза. Распакуйте ZIP во временную папку. Внутри должен быть только `exorcist-calico.vpk`.
 3. **Откройте папку игры.** Закройте Deadlock. В библиотеке Steam нажмите правой кнопкой на Deadlock и выберите **Управление → Просмотреть локальные файлы**. Перейдите в `game\citadel`. Если папки `addons` нет, создайте её.
 4. **Выберите свободное имя.** В Проводнике включите отображение расширений файлов. Переименуйте извлечённый VPK по шаблону от `pak01_dir.vpk` до `pak99_dir.vpk`. Например, если номера 01 и 02 заняты, а 03 свободен, выберите `pak03_dir.vpk`. Запишите номер для обновления и удаления.

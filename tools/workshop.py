@@ -137,7 +137,8 @@ def release(version, fmt, size, sha, notes):
     require(fmt in ("zip", "vpk") and type(size) is int and 0 < size < 2048 * MIB, "Bad asset type/size")
     require(re.fullmatch("[0-9a-f]{64}", sha), "Invalid SHA-256")
     require(notes.strip() and len(notes.encode()) <= 65536, "Use 1–65536 bytes of plain text notes")
-    tag = f"{MOD}-v{version}"
+    # Preserve the original tag format of pre-1.0 test stages.
+    tag = f"{MOD}-v{version}" if version.startswith("0.") else f"v{version}"
     filename = f"{MOD}.{fmt}"
     url = f"{GITHUB}/{REPO}/releases/download/{tag}/{filename}"
     artifact = dict(id="main", filename=filename, format=fmt, download=dict(url=url),

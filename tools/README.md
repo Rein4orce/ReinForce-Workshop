@@ -15,7 +15,7 @@ The first test run downloads pinned examples and the checker from the [upstream 
 
 ## Prepare locally
 
-Select a standalone, play-tested VPK with approved redistribution rights. Obtain its SHA-256 from the approved build record. Put reviewed English notes in a UTF-8 text file outside Git. Keep the game and build source files untouched.
+Select a standalone, play-tested VPK with approved redistribution rights. Obtain its SHA-256 from the approved build record. Put reviewed English and Russian notes in a UTF-8 text file outside Git. Keep the game and build source files untouched.
 
 ```powershell
 $version = '1.0.0'
@@ -31,9 +31,9 @@ Stop on any error. Review the files in `.work/manual/<version>/`. The ZIP must c
 ## Publication requires separate approval
 
 1. Review the Git diff, author identity and asset permissions. Only after explicit push approval, publish the reviewed documentation and tools on `main`. Do not add `.work`, VPK files or ZIPs. The archived DMM push workflow requires an active DMM release and does not apply here.
-2. After explicit release approval, open [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases/new). Select the approved public commit on `main`. Set the new tag to `exorcist-calico-v1.0.0`, title to **Exorcist — Calico 1.0.0** and body to the generated `release.md`. Attach just `exorcist-calico.zip`. Substitute the new version for updates. Check all fields before publishing.
+2. After explicit release approval, open [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases/new). Select the approved public commit on `main`. Follow the [v1.0.0 release](https://github.com/Rein4orce/ReinForce-Workshop/releases/tag/v1.0.0) format with a new version. Use `v<version>` as the tag and **Exorcist — Calico Skin v&lt;version&gt;** as the title. Paste the generated release.md and attach both exorcist-calico.zip and SHA256SUMS.txt. Verify both file digests, select Latest and leave Pre-release unchecked.
 3. Alternatively, with GitHub CLI installed and authenticated separately, the command `python -B tools/manual.py publish $version --approve-asset-sha256 $zipHash` creates a public release. Set `$zipHash` to the approved ZIP digest first. This command checks the CLI account, remote tags, branch and working tree. Never run both publication methods.
-4. After publication, set `$zipHash` to the approved ZIP digest and run `python -B tools/manual.py verify $version --approve-asset-sha256 $zipHash`. This downloads the entire asset without cookies, checks the redirect origins, size and digest, then records it in the local `.work/manual/history.json`. On failure, check the existing release before retrying verification. Do not create a duplicate release.
+4. After publication, set `$zipHash` to the approved ZIP digest and run `python -B tools/manual.py verify $version --approve-asset-sha256 $zipHash`. This downloads the entire asset without cookies, checks the redirect origins, size and digest, then records it in the local `.work/manual/history.json`. Also download SHA256SUMS.txt and compare it with the local copy. On failure, check the existing release before retrying verification. Do not create a duplicate release.
 
 For updates, retain the local history and compare it with public GitHub tags before choosing a strictly increasing version. Never replace an asset under an existing tag. A fresh clone lacks local release history. Recover it from the publisher's retained records before preparing another release. Roll back by shipping an approved older build under a new version.
 
