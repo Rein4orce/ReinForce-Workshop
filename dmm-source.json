@@ -1,0 +1,19 @@
+{
+  "format": "dmm-source",
+  "protocolVersion": "1.0",
+  "sourceId": "reinforce-workshop",
+  "name": "ReinForce Workshop",
+  "gameId": "deadlock",
+  "catalog": {
+    "kind": "static",
+    "indexUrl": "./catalog.json"
+  },
+  "networkOrigins": {
+    "api": ["https://raw.githubusercontent.com"],
+    "downloads": ["https://github.com", "https://release-assets.githubusercontent.com"],
+    "media": ["https://raw.githubusercontent.com"]
+  },
+  "capabilities": {
+    "releaseHistory": true
+  }
+}

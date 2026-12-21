@@ -1,0 +1,14 @@
+/.work/
+__pycache__/
+*.py[cod]
+*.[vV][pP][kK]
+*.[zZ][iI][pP]
+*.7z
+*.rar
+*.blend*
+*.glb
+.env*
+*.key
+*.pem
+*.tmp
+Thumbs.db
