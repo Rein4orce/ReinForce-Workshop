@@ -1,5 +1,7 @@
 # Exorcist — Calico
 
+![Exorcist — Calico](images/exorcist-calico/loading-v1.png)
+
 **ReinForce Workshop** · ReinForce · Deadlock · 1.0.0 · Free / Бесплатно
 
 [English](#english) · [Русский](#русский) · [GitHub Releases](https://github.com/Rein4orce/ReinForce-Workshop/releases)
